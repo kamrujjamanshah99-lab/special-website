@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Joya 💖</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#141e30,#243b55);
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* 3D Background Cube */
+.cube {
+    position: fixed;
+    width: 200px;
+    height: 200px;
+    top: 20%;
+    left: 10%;
+    transform-style: preserve-3d;
+    animation: rotate 20s infinite linear;
+}
+
+.cube div {
+    position:absolute;
+    width:200px;
+    height:200px;
+    background: rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+}
+
+.cube .front  { transform: translateZ(100px); }
+.cube .back   { transform: rotateY(180deg) translateZ(100px); }
+.cube .right  { transform: rotateY(90deg) translateZ(100px); }
+.cube .left   { transform: rotateY(-90deg) translateZ(100px); }
+.cube .top    { transform: rotateX(90deg) translateZ(100px); }
+.cube .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+@keyframes rotate {
+    from { transform: rotateX(0deg) rotateY(0deg); }
+    to   { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+.container {
+    width:80%;
+    margin:auto;
+    margin-top:100px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding:40px;
+    border-radius:20px;
+    animation: fadeIn 2s ease;
+}
+
+h1 {
+    font-size:45px;
+    margin-bottom:20px;
+}
+
+p {
+    font-size:18px;
+    line-height:1.8;
+    text-align:left;
+}
+
+button {
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    margin:20px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.yes { background:#00ffcc; }
+.no  { background:#ff4d6d; }
+
+button:hover {
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart {
+    position:fixed;
+    bottom:-10px;
+    font-size:20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    from {transform:translateY(0);}
+    to {transform:translateY(-110vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cube">
+    <div class="front"></div>
+    <div class="back"></div>
+    <div class="right"></div>
+    <div class="left"></div>
+    <div class="top"></div>
+    <div class="bottom"></div>
+</div>
+
+<div class="container">
+<h1>Joya 💖</h1>
+
+<p id="letter"></p>
+
+<div id="proposal">
+    <h2>Will you give me a chance to be more than just a classmate?</h2>
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" onclick="sayNo()">No 🙂</button>
+</div>
+
+</div>
+
+<script>
+
+/* Typewriter Love Letter */
+const text = `Dear Joya,
+
+I don’t know if you ever noticed, but I have liked you since class 7.
+Back then, I didn’t understand what I was feeling.
+I just knew that whenever you were around,
+my day somehow felt better.
+
+Years passed, and life changed.
+But some feelings quietly stayed.
+
+I admire your smile.
+Your simplicity.
+The way you talk.
+The way you exist without even trying to impress anyone.
+
+I never told you before because I respected you.
+I didn’t want to make things awkward.
+I just wanted to grow, improve myself,
+and one day be confident enough to tell you properly.
+
+So instead of just typing a message,
+I built this.
+
+Not to pressure you.
+Not to make things dramatic.
+But to be honest in a creative way.
+
+If you say yes,
+I promise I will treat you with respect,
+care,
+and honesty.
+
+If you say no,
+I will still respect you the same.
+Nothing will change from my side.
+Because your comfort matters more than my feelings.
+
+Whatever your answer is,
+thank you for unknowingly inspiring me
+to become better.
+
+– Ripon`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+typeWriter();
+
+/* Hearts */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,800);
+
+/* YES */
+function sayYes(){
+    document.body.style.background="linear-gradient(135deg,#ff758c,#ff7eb3)";
+    document.body.innerHTML="<h1 style='margin-top:200px;font-size:50px;'>She Said YES 💖✨</h1>";
+}
+
+/* NO */
+function sayNo(){
+    document.body.style.background="#111";
+    document.body.innerHTML="<h1 style='margin-top:200px;'>Relax 😅 It was just a creative project.</h1>";
+}
+
+</script>
+
+</body>
+</html>
